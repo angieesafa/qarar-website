@@ -63,6 +63,11 @@
   .pay .btn{margin-top:14px}
   .howto{margin-top:14px;background:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.6}
   .howto .num{font-size:20px;font-weight:700;color:var(--wine);letter-spacing:.5px}
+  .ways{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0}
+  .way{flex:1 1 220px;border:1.5px solid var(--wine-t2);border-radius:12px;padding:12px 14px}
+  .way h4{margin:0 0 6px;font-size:14px;color:var(--wine)}
+  .way img{width:180px;max-width:100%;border-radius:8px;display:block}
+  .copy{font:inherit;font-size:12px;font-weight:600;margin-left:8px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--wine);background:#fff;color:var(--wine);cursor:pointer}
   .st-paid{color:var(--ok);background:var(--ok-t)}
   .st-partially-paid{color:var(--prog);background:var(--prog-t)}
   .st-not-paid{color:var(--bad);background:var(--bad-t)}
@@ -131,7 +136,17 @@
       </div>
       <button class="btn" type="button" id="howBtn">How to pay</button>
       <div class="howto hidden" id="howTo">
-        Pay by <b>Whish</b> to:<br><span class="num">0096171172010</span><br>
+        <b>Pay by Whish Money</b>, choose one way:
+        <div class="ways">
+          <div class="way">
+            <h4>1 · Send to our Whish number</h4>
+            <span class="num" id="wNum">0096171172010</span><button class="copy" type="button" id="copyBtn">Copy</button>
+          </div>
+          <div class="way" id="qrWay">
+            <h4>2 · Scan our Whish QR code</h4>
+            <img src="/whish-qr.png" alt="Qarar Whish QR code" onerror="document.getElementById('qrWay').remove()">
+          </div>
+        </div>
         <span id="howAmt"></span>Please send us the receipt on WhatsApp after paying.
       </div>
     </div>
@@ -216,6 +231,11 @@
     e.preventDefault(); $('err').style.display = 'none';
     creds = { username: $('u').value.trim(), password: $('p').value };
     load(false);
+  });
+  $('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('0096171172010'); $('copyBtn').textContent = 'Copied ✓'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('wNum')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copyBtn').textContent = 'Selected'; }
+    setTimeout(() => $('copyBtn').textContent = 'Copy', 2000);
   });
   $('howBtn').addEventListener('click', () => $('howTo').classList.toggle('hidden'));
   $('bundleSel').addEventListener('change', () => { chosen = $('bundleSel').value; renderBundle(); });

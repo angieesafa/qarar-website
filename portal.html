@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Client Portal | Qarar White-label Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--wine:#6B091D;--wine-d:#4E0614;--wine-t:#F4E8EB;--wine-t2:#E9D3D8;--ink:#1F1D1D;--ink-2:#4A4646;--line:#E6E1E2;--paper:#fff;--bg:#FCFAF7;
+        --ok:#1E7B34;--ok-t:#DDF2E1;--wait:#8A8585;--prog:#9A6B00;--prog-t:#FFF2C6;--bad:#B3261E;--bad-t:#FBE3E1}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  a{color:var(--wine)}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+  header .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--wine);font-family:'League Spartan',sans-serif;font-weight:800;font-size:22px;letter-spacing:.5px}
+  header .brand img{height:38px}
+  header nav{display:flex;gap:10px;align-items:center}
+  .btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:var(--wine);color:#fff;text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--wine-d)}
+  .btn.ghost{background:transparent;color:var(--wine);border:1.5px solid var(--wine-t2)}
+  main{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+
+  /* login */
+  .login{max-width:420px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(107,9,29,.06)}
+  .login h1{font-family:'League Spartan',sans-serif;color:var(--wine);margin:0 0 4px;font-size:30px}
+  .login p{color:var(--ink-2);margin:0 0 22px;font-size:14px}
+  label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+  input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+  input:focus{outline:none;border-color:var(--wine)}
+  .login .btn{width:100%;margin-top:22px;padding:13px}
+  .err{color:var(--bad);background:var(--bad-t);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px;display:none}
+  .small{font-size:12px;color:var(--ink-2);margin-top:16px;text-align:center}
+
+  /* client view — mirrors the Google Sheet */
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;overflow:hidden}
+  .title{font-family:'League Spartan',sans-serif;font-weight:800;color:var(--wine);font-size:30px;margin:0 0 18px;text-transform:uppercase;letter-spacing:.3px}
+  .toprow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .pick{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--wine)}
+  select{font:inherit;font-weight:600;padding:8px 12px;border:2px solid var(--wine);border-radius:8px;background:var(--wine-t);color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 40px;margin-bottom:26px}
+  .kv{display:grid;grid-template-columns:170px 1fr;gap:4px 12px;align-content:start}
+  .kv dt{font-weight:700;color:var(--wine);font-size:14px;padding:4px 0}
+  .kv dd{margin:0;background:#F3F3F3;padding:4px 10px;font-size:14px;min-height:28px}
+  .kv.right dd{text-align:center;font-weight:600}
+  .pill{display:inline-block;padding:2px 12px;border-radius:6px;font-weight:700}
+  .st-completed,.st-delivered{color:var(--ok);background:var(--ok-t)}
+  .st-in-progress{color:var(--prog);background:var(--prog-t)}
+  .st-overdue{color:var(--bad);background:var(--bad-t)}
+  .st-waiting{color:var(--wait);background:transparent;font-weight:500}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  thead th{background:var(--wine);color:#fff;font-weight:700;padding:10px;text-align:center}
+  tbody td{padding:6px 10px;border-bottom:1px solid #F1EDEE}
+  tbody td:first-child{text-align:center;font-weight:700;color:var(--wine);width:60px}
+  tbody td.status{text-align:center;width:130px}
+  tbody td.link a{word-break:break-all}
+  .meta{font-size:12px;color:var(--ink-2);margin-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .hidden{display:none!important}
+  .loading{opacity:.55;pointer-events:none}
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr}.kv{grid-template-columns:150px 1fr}
+    .sheet{padding:18px}.title{font-size:23px}
+    thead th:nth-child(4),tbody td:nth-child(4){display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><img src="/logo-xmas.png" alt="Qarar" onerror="this.remove()">QARAR</a>
+  <nav>
+    <a class="btn ghost" href="/">← Website</a>
+    <button class="btn hidden" id="logout">Log out</button>
+  </nav>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <form class="login" id="loginForm" autocomplete="on">
+    <h1>Client Portal</h1>
+    <p>White-label editing clients: sign in with the username and password Qarar gave you to follow your bundle.</p>
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit" id="go">Sign in</button>
+    <div class="err" id="err"></div>
+    <div class="small">Lost your login? Message us on WhatsApp.</div>
+  </form>
+
+  <!-- CLIENT VIEW -->
+  <section class="sheet hidden" id="view">
+    <div class="toprow">
+      <h2 class="title" style="margin:0">Editing Bundle — Client View</h2>
+      <div class="pick" id="pickWrap">Bundle # <select id="bundleSel"></select></div>
+    </div>
+    <div class="grid">
+      <dl class="kv">
+        <dt>Client Name</dt><dd id="cName"></dd>
+        <dt>Phone / WhatsApp</dt><dd id="cPhone"></dd>
+        <dt>Email / Instagram</dt><dd id="cEmail"></dd>
+        <dt>White Label</dt><dd id="cWl"></dd>
+      </dl>
+      <dl class="kv right">
+        <dt>Bundle size</dt><dd id="bSize"></dd>
+        <dt>Start Date</dt><dd id="bStart"></dd>
+        <dt>End Date</dt><dd id="bEnd"></dd>
+        <dt>Max End Date (+60 days)</dt><dd id="bMax"></dd>
+        <dt>Reels Delivered</dt><dd id="bDel"></dd>
+        <dt>Status</dt><dd id="bStatus"></dd>
+      </dl>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Edited Reel Link (Google Drive)</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="meta"><span>View only · data comes live from Qarar's tracking sheet</span><span id="updated"></span></div>
+  </section>
+</main>
+
+<script>
+  // Apps Script web app (Google Sheet > Extensions > Apps Script > "Qarar Client Portal")
+  const PORTAL_API = 'https://script.google.com/macros/s/AKfycbyYrJjl-2VSZBRJrSxwaIyI_pQ7olubPKBzjWGvR4st84sk3u-pUpoBfnnm4cgR_pMW/exec';
+  const REFRESH_MS = 60000; // re-checks the sheet every minute while the page is open
+
+  const $ = id => document.getElementById(id);
+  let creds = null, data = null, timer = null, chosen = null;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cls = s => 'st-' + String(s || '').trim().toLowerCase().replace(/\s+/g, '-');
+  const safeUrl = u => /^https:\/\//i.test(u) ? u : '';
+
+  async function load(silent) {
+    if (!silent) $('loginForm').classList.add('loading');
+    try {
+      const r = await fetch(PORTAL_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(creds) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || 'Something went wrong.');
+      data = j; render(); showView(true);
+    } catch (e) {
+      if (silent) return; // keep showing the last data if a background refresh fails
+      creds = null;
+      $('err').textContent = e.message === 'Failed to fetch' ? 'Could not reach the server. Please try again.' : e.message;
+      $('err').style.display = 'block';
+    } finally { $('loginForm').classList.remove('loading'); }
+  }
+
+  function render() {
+    const c = data.client;
+    $('cName').textContent = c.name; $('cPhone').textContent = c.phone;
+    $('cEmail').textContent = c.email; $('cWl').textContent = c.whiteLabel;
+    const sel = $('bundleSel');
+    sel.innerHTML = data.bundles.map(b => `<option value="${esc(b.number)}">${esc(b.number)}</option>`).join('');
+    if (chosen && data.bundles.some(b => b.number === chosen)) sel.value = chosen;
+    $('pickWrap').classList.toggle('hidden', data.bundles.length < 2);
+    renderBundle();
+    $('updated').textContent = 'Last refreshed: ' + data.updated;
+  }
+
+  function renderBundle() {
+    const b = data.bundles.find(x => x.number === $('bundleSel').value) || data.bundles[0];
+    if (!b) { $('rows').innerHTML = '<tr><td colspan="4" style="text-align:center;padding:20px">No bundle yet.</td></tr>'; return; }
+    $('bSize').textContent = b.size; $('bStart').textContent = b.startDate; $('bEnd').textContent = b.endDate;
+    $('bMax').textContent = b.maxEndDate; $('bDel').textContent = b.delivered;
+    $('bStatus').innerHTML = b.status ? `<span class="pill ${cls(b.status)}">${esc(b.status)}</span>` : '';
+    $('rows').innerHTML = b.videos.map(v => {
+      const u = safeUrl(v.link);
+      return `<tr><td>${esc(v.n)}</td>
+        <td class="link">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : ''}</td>
+        <td class="status"><span class="pill ${cls(v.status)}">${esc(v.status)}</span></td>
+        <td>${esc(v.notes)}</td></tr>`;
+    }).join('');
+  }
+
+  function showView(on) {
+    $('loginForm').classList.toggle('hidden', on);
+    $('view').classList.toggle('hidden', !on);
+    $('logout').classList.toggle('hidden', !on);
+    clearInterval(timer);
+    if (on) timer = setInterval(() => document.visibilityState === 'visible' && load(true), REFRESH_MS);
+  }
+
+  $('loginForm').addEventListener('submit', e => {
+    e.preventDefault(); $('err').style.display = 'none';
+    creds = { username: $('u').value.trim(), password: $('p').value };
+    load(false);
+  });
+  $('bundleSel').addEventListener('change', () => { chosen = $('bundleSel').value; renderBundle(); });
+  $('logout').addEventListener('click', () => { creds = null; data = null; chosen = null; $('p').value = ''; showView(false); });
+</script>
+</body>
+</html>

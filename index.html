@@ -269,6 +269,14 @@
   .rbadge img{max-height:42px;max-width:100%;width:auto;height:auto;object-fit:contain;transform:none!important}
   .rbadge.txt{font:800 15px 'League Spartan',sans-serif;color:#6B091D;height:auto;line-height:1.15;padding:9px 12px}
   .rplay{z-index:2}
+  .ab-count{position:absolute;top:14px;inset-inline-start:14px;z-index:2;background:rgba(14,10,11,.72);color:#fff;font:600 12px var(--body);padding:6px 10px;border-radius:999px;letter-spacing:.04em}
+  .abp{position:fixed;inset:0;z-index:270;background:rgba(10,7,8,.92);display:none;align-items:center;justify-content:center;gap:14px;padding:16px}
+  .abp.open{display:flex}
+  .abp video{height:min(86vh,calc((100vw - 140px)*16/9));aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:18px;background:#000;object-fit:cover}
+  .abp button{border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#6B091D;width:46px;height:46px;border-radius:50%;font:700 24px/1 var(--body);flex:none}
+  .abp .abx{position:absolute;top:16px;inset-inline-end:16px}
+  .abp .abn{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font:600 14px var(--body)}
+  @media(max-width:640px){.abp .abprev,.abp .abnext{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px}.abp .abprev{left:8px}.abp .abnext{right:8px}}
   .rbody{padding:20px}
   .rbody .meta{font-size:12px;font-weight:600;color:var(--wine);text-transform:uppercase;letter-spacing:.06em}
   .rbody h3{font-size:22px;margin:6px 0}
@@ -1346,6 +1354,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <article class="rcase reveal" data-cat="beauty"><div class="rimg" style="background-image:url(lana.jpg)"><img src="lana.jpg" alt="Edited reel for Lana Zone of Beauty with the specialist speaking to camera and Arabic subtitles" decoding="async" fetchpriority="high"><span class="rbadge txt">Lana Zone of Beauty</span><span class="rshade"></span><span class="rplay"></span></div><div class="rbody"><div class="meta" data-i18n="r8m">Beauty · Clinic</div><h3>Lana Zone of Beauty</h3><p data-i18n="r8p">Expert talking-head reels with Arabic subtitles that build trust before booking.</p></div></article>
       <article class="rcase reveal" data-cat="hosp"><div class="rimg" style="background-image:url(heaven.jpg)"><img src="heaven.jpg" alt="Edited reel for Heaven Venue showing the venue sign at night" decoding="async" fetchpriority="high"><span class="rbadge"><img loading="lazy" decoding="async" src="lg-heaven-venue.png" alt="" ></span><span class="rshade"></span><span class="rplay"></span></div><div class="rbody"><div class="meta" data-i18n="r9m">Hospitality · Wedding venue</div><h3>Heaven Venue</h3><p data-i18n="r9p">Day and night venue reels and wedding teasers for a garden events venue.</p></div></article>
       <article class="rcase reveal" data-cat="construction"><a class="rimg" href="https://www.instagram.com/reel/DEmenrMq-Oo/" target="_blank" rel="noopener" aria-label="Watch the MB Construction reel on Instagram" style="display:block;background-image:url(mbconstruction.jpg)"><img src="mbconstruction.jpg" alt="Edited reel for MB Construction with an engineer in a hard hat speaking to camera in front of damaged buildings, Arabic title text" loading="lazy" decoding="async"><span class="rbadge txt">MB Construction</span><span class="rshade"></span><span class="rplay"></span></a><div class="rbody"><div class="meta" data-i18n="r10m">Construction · Contracting</div><h3>MB Construction</h3><p data-i18n="r10p">Engineer-led reels in Lebanese Arabic with bold Arabic titles, from the plan to the keys.</p></div></article>
+      <article class="rcase reveal" data-cat="fnb"><button type="button" class="rimg ab-open" aria-label="Play the Abou Bilal reels" style="display:block;width:100%;border:0;padding:0;cursor:pointer;background-image:url(media/abou-bilal-1.jpg)"><img src="media/abou-bilal-1.jpg" alt="Edited reel for Abou Bilal restaurant in Damour, presenter holding the menu at the orange counter with Arabic captions" loading="lazy" decoding="async"><span class="rbadge txt">Abou Bilal</span><span class="ab-count">14 reels</span><span class="rshade"></span><span class="rplay"></span></button><div class="rbody"><div class="meta" data-i18n="r11m">F&amp;B · Restaurant · Damour</div><h3>Abou Bilal</h3><p data-i18n="r11p">Street interviews, kitchen and family reels with bold Arabic captions, tap to watch all 14.</p></div></article>
     </div>
     <p class="work-note" data-i18n="workNote">Stills taken from the final edited reels. Full videos are on our Instagram and TikTok.</p>
   </div>
@@ -1684,6 +1693,14 @@ document.addEventListener('DOMContentLoaded',function(){
   <a href="https://wa.me/96171774100" class="btn btn-line">WhatsApp</a>
 </div>
 
+<!-- Abou Bilal reels player -->
+<div class="abp" id="abp" role="dialog" aria-modal="true" aria-label="Abou Bilal reels" aria-hidden="true">
+  <button class="abx" type="button" aria-label="Close">×</button>
+  <button class="abprev" type="button" aria-label="Previous reel">‹</button>
+  <video controls playsinline preload="none"></video>
+  <button class="abnext" type="button" aria-label="Next reel">›</button>
+  <div class="abn" aria-live="polite"></div>
+</div>
 <!-- Video modal -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-box">
@@ -1832,7 +1849,7 @@ const AR = {
   bEyebrow:"للوكالات وصنّاع المحتوى والعلامات", bH:"باقات <span>المونتاج</span>", bP:"أرسل لنا لقطاتك ونسلّمك ريلز جاهزة للنشر: قص، كابشن، ترجمة، نصوص متحركة وموسيقى. باسم وكالتك عند الطلب.", vid1:"فيديو", vidN:"فيديوهات",
   mWatch:"شاهد على إنستغرام",
   clEyebrow:"عملاؤنا", clH2:"علامة وثقت بقرار.", clP:"اختر فئة لترى كل العلامات التي نعمل معها فيها، وحساباتها على إنستغرام، والريل الأعلى مشاهدة لكل منها.", nClients:"عملاؤنا",
-  r7m:"مطاعم · مطعم", r7p:"ريلز وستوريز طعام شهية بمونتاج على الموسيقى ولقطات قريبة للأطباق.", r8m:"تجميل · عيادة", r8p:"ريلز لخبيرة تتحدث للكاميرا مع ترجمة عربية تبني الثقة قبل الحجز.", r9m:"ضيافة · قاعة أعراس", r9p:"ريلز للقاعة نهاراً وليلاً وتيزر أعراس لقاعة حفلات في الهواء الطلق.", r10m:"بناء · مقاولات", r10p:"ريلز يقدّمها مهندس باللهجة اللبنانية مع عناوين عربية بارزة، من الخريطة للمفتاح.",
+  r7m:"مطاعم · مطعم", r7p:"ريلز وستوريز طعام شهية بمونتاج على الموسيقى ولقطات قريبة للأطباق.", r8m:"تجميل · عيادة", r8p:"ريلز لخبيرة تتحدث للكاميرا مع ترجمة عربية تبني الثقة قبل الحجز.", r9m:"ضيافة · قاعة أعراس", r9p:"ريلز للقاعة نهاراً وليلاً وتيزر أعراس لقاعة حفلات في الهواء الطلق.", r10m:"بناء · مقاولات", r10p:"ريلز يقدّمها مهندس باللهجة اللبنانية مع عناوين عربية بارزة، من الخريطة للمفتاح.", r11m:"مطاعم · مطعم · الدامور", r11p:"مقابلات بالشارع، ريلز من المطبخ ومع العائلة بعناوين عربية بارزة، اضغط لمشاهدة الـ14 ريل.",
   mBook:"احجز استشارة", mT:"تعرّف على المؤسسين", mP:"كيف تفتح وكالة تسويق في لبنان؟ مؤسسو قرار يروون القصة."
 };
 const EN = {};
@@ -1939,6 +1956,17 @@ document.querySelectorAll('.f-btn').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('on')); b.classList.add('on');
   const f=b.dataset.f; document.querySelectorAll('.case,.rcase').forEach(c=>c.classList.toggle('hidden', f!=='all' && c.dataset.cat!==f));
 });
+
+
+// Abou Bilal reels player
+(()=>{const box=document.getElementById('abp'),v=box.querySelector('video'),n=box.querySelector('.abn'),N=14;let i=0;
+const load=k=>{i=(k+N)%N;v.poster='media/abou-bilal-'+(i+1)+'.jpg';v.src='media/abou-bilal-'+(i+1)+'.mp4';n.textContent=(i+1)+' / '+N;v.play().catch(()=>{});};
+const close=()=>{v.pause();v.removeAttribute('src');v.load();box.classList.remove('open');box.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+document.querySelectorAll('.ab-open').forEach(b=>b.addEventListener('click',()=>{box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';load(0);}));
+box.querySelector('.abx').onclick=close;box.querySelector('.abprev').onclick=()=>load(i-1);box.querySelector('.abnext').onclick=()=>load(i+1);
+v.addEventListener('ended',()=>load(i+1));box.addEventListener('click',e=>{if(e.target===box)close();});
+document.addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')load(i+1);if(e.key==='ArrowLeft')load(i-1);});
+let x0=null;v.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});v.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)load(d<0?i+1:i-1);x0=null;});})();
 
 // service links / plan buttons preselect the form
 // ===== Booking questionnaire =====

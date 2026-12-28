@@ -27,7 +27,7 @@ a = re.sub(r'(<(\w+)\b[^<>]*?\bdata-i18n(-html)?="(\w+)"[^<>]*>)(.*?)</\2>', tr,
 a = re.sub(r'(<div class="reveal" id="faqList">\n).*?(    </div>)', lambda m: m.group(1) + ''.join(f'      <details><summary>{e(q)}</summary><p>{e(x)}</p></details>\n' for q, x in FAQ) + m.group(2), a, flags=re.S)
 def sub(old, new):
     global a; assert old in a, old; a = a.replace(old, new)
-T, D = 'وكالة تسويق وسوشيال ميديا في لبنان | قرار', 'قرار وكالة تسويق لبنانية: سوشيال ميديا، إعلانات ميتا وتيك توك، محتوى وفيديو ومواقع، بالعربي والإنكليزي. احجز مكالمة استراتيجية مجانية.'
+T, D = 'وكالة تسويق في لبنان: سوشيال ميديا وإعلانات وفيديو | قرار', 'قرار شركة تسويق في لبنان: سوشيال ميديا، إعلانات ميتا وتيك توك، محتوى وفيديو ومواقع، بالعربي والإنكليزي. احجز مكالمة استراتيجية مجانية.'
 sub('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl">')
 a = re.sub(r'<title>.*?</title>', f'<title>{T}</title>', a, count=1)
 for k, v in (('name="description"', D), ('property="og:title"', T), ('property="og:description"', D), ('property="og:url"', B + '/ar/')): a = re.sub(rf'(<meta {k} content=")[^"]*', lambda m: m.group(1) + v, a)

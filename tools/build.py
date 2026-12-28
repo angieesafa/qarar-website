@@ -4,10 +4,10 @@ Run after editing index.html or tools/pages.py:   python3 tools/build.py   (need
 import html, json, os, re, subprocess, sys, datetime
 from urllib.parse import quote
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, R + '/tools')
-from pages import PAGES, ARTICLE, W
+from pages import PAGES, ARTICLE, CASES, W
 B = 'https://qararmarketing.com'; e = lambda t: html.escape(t, quote=True)
 src = open(R + '/index.html', encoding='utf8').read()
-SLUGS = [p['slug'] for p in PAGES] + [ARTICLE['slug']]; NAV = {p['slug']: p for p in PAGES}
+SLUGS = [p['slug'] for p in PAGES] + [ARTICLE['slug']] + [c['slug'] for c in CASES]; NAV = {p['slug']: p for p in PAGES}
 
 def write(path, text):
     os.makedirs(os.path.dirname(f'{R}/{path}') or R, exist_ok=True); open(f'{R}/{path}', 'w', encoding='utf8').write(text)
@@ -61,7 +61,7 @@ def page(slug, lang, c, main, ld):
 {alts(slug + '/')}<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0E0A0B">
-<meta property="og:type" content="{'article' if slug.startswith('blog') else 'website'}">
+<meta property="og:type" content="{'article' if slug.startswith(('blog', 'work')) else 'website'}">
 <meta property="og:site_name" content="Qarar Marketing Agency">
 <meta property="og:title" content="{e(c['title'])}">
 <meta property="og:description" content="{e(c['desc'])}">
@@ -115,12 +115,20 @@ for pg in PAGES:
         body = f'<p>{e(c["price"])}</p>' if c['price'] else '<ul class="prices">' + ''.join(f'<li><span>{n} {u["vid1"] if n == 1 else u["vid"]}</span><b dir="ltr">${v}</b></li>' for n, v in PRICES) + '</ul>'
         m += f'<section class="soft"><div class="wrap narrow"><h2>{e(c["ph"])}</h2>{body}<a class="btn wine" href="{href}"{ext}>{e(lt)}</a></div></section>\n'
         m += f'<section><div class="wrap narrow"><h2>{u["faq"]}</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in c['faq']) + '</div></section>\n'
+        if pg['slug'] == 'restaurant-marketing-lebanon':
+            m += ''.join(f'<section class="soft"><div class="wrap narrow"><h2>{e(k[lang]["h1"])}</h2><p>{e(k[lang]["lead"])}</p><a class="btn wine" href="{p}{k["slug"]}/">{"Read the case study" if lang == "en" else "اقرأ دراسة الحالة"}</a></div></section>\n' for k in CASES)
         m += related(pg['rel'], lang)
         page(pg['slug'], lang, c, m, {"@type":"Service","name":c['h1'],"description":c['desc'],"serviceType":pg['en']['nav'],"areaServed":{"@type":"Country","name":"Lebanon"},"provider":ORG})
 for lang in ('en', 'ar'):
     c = ARTICLE[lang]
     page(ARTICLE['slug'], lang, c, f'<article><div class="wrap narrow"><p class="by">{U[lang]["by"]} · <time datetime="{ARTICLE["date"]}">{ARTICLE["date"]}</time></p>{c["body"]}</div></article>\n' + related(['social-media-management-lebanon','white-label-video-editing','meta-tiktok-ads-lebanon'], lang),
          {"@type":"Article","headline":c['h1'],"description":c['desc'],"inLanguage":lang,"datePublished":ARTICLE['date'],"image":B+"/og-cover.jpg","author":{"@type":"Organization","name":"Qarar Marketing Agency","url":B+"/"},"publisher":ORG})
+
+for k in CASES:
+    for lang in ('en', 'ar'):
+        c = k[lang]; nums = ''.join(f'<li><b dir="ltr">{e(n)}</b>{e(t)}</li>' for n, t in c['nums'])
+        page(k['slug'], lang, c, f'<section class="nums"><div class="wrap"><ul>{nums}</ul></div></section>\n<article><div class="wrap narrow">{c["body"]}</div></article>\n' + related(k['rel'], lang),
+             {"@type":"Article","headline":c['h1'],"description":c['desc'],"inLanguage":lang,"datePublished":"2026-12-28","image":B+"/og-cover.jpg","author":{"@type":"Organization","name":"Qarar Marketing Agency","url":B+"/"},"publisher":ORG})
 
 # ---------- sitemap ----------
 today = datetime.date.today().isoformat(); x = ''

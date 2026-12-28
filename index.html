@@ -961,6 +961,11 @@
   @media (max-width:760px){.glb-box{grid-template-columns:1fr}.glb-img img{max-height:58vh}.glb-side{padding:20px}}
   @media (max-width:560px){.gr-grid{grid-template-columns:1fr}.gr-stats{gap:20px}}
   /* service links, short lists, nav */
+  .case-strip{display:flex;align-items:center;gap:28px;background:var(--wine);color:#fff;border-radius:24px;padding:28px 32px;margin-bottom:40px}
+  .case-strip b{font:900 clamp(52px,7vw,84px)/.9 'League Spartan',sans-serif}
+  .case-strip span{flex:1}.case-strip strong{display:block;font:800 clamp(20px,2.4vw,26px)/1.25 var(--head)}.case-strip small{font-size:14.5px;color:#F2D9DE}
+  .case-strip i{font-style:normal;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+  @media (max-width:760px){.case-strip{flex-direction:column;align-items:flex-start;gap:14px;padding:24px}}
   .svc-links{display:flex;gap:18px;flex-wrap:wrap}
   .svc h3 a:hover{text-decoration:underline;text-underline-offset:4px}
   .svc .go.more{opacity:.8;text-decoration:underline;text-underline-offset:3px}
@@ -1223,6 +1228,7 @@ document.addEventListener('DOMContentLoaded',function(){
       </div>
     </article>
 
+    <a class="case-strip reveal" href="/work/dar-essa/"><b dir="ltr">516K</b><span><strong data-i18n="csT">Dar Essa Lebanon: Instagram views in 30 days</strong><small data-i18n="csP">1.4K new followers and 57.4K accounts reached, 27 Nov to 26 Dec 2026</small></span><i data-i18n="csB">Read the case study</i></a>
     <div class="work-filters" role="group" aria-label="Filter work">
       <button class="f-btn on" data-f="all" data-i18n="fAll">All</button>
       <button class="f-btn" data-f="fnb" data-i18n="fFnb">F&amp;B</button>
@@ -1647,6 +1653,7 @@ const AR = {
   s4t:"مونتاج فيديو للوكالات", s4p:"لقطاتك، مونتيرينا، وشعارك. ريلز جاهزة للنشر للوكالات وصنّاع المحتوى والعلامات، ابتداءً من 15 دولار للفيديو.",
   s5t:"الهوية والتصميم", s5p:"شعارات، هوية بصرية، دليل العلامة، تغليف ومطبوعات، كي تبدو علامتك نفسها في كل مكان.",
   s6t:"مواقع وتطبيقات وSEO", s6p:"مواقع سريعة بلغتين، متاجر إلكترونية وظهور على غوغل، مربوطة بالواتساب وبإعلاناتك.",
+  csT:"دار عيسى لبنان: مشاهدات إنستغرام في 30 يوماً", csP:"1.4 ألف متابع جديد و57.4 ألف حساب وصلنا إليه، 27 تشرين الثاني حتى 26 كانون الأول 2026", csB:"اقرأ دراسة الحالة",
   svcMore:"التفاصيل", showAll:"عرض الكل", fReview:"قيّمنا على Google", fResto:"تسويق المطاعم", fGuide:"دليل الأسعار", fLoc:"بيروت، لبنان",
   learn:"اطلب خطة ←", seeRaw:"شاهد باقات المونتاج ←", forAgencies:"للوكالات",
   numH2:"نطبّق ما نبيعه.", num1:"مشاهدة على قنوات قرار خلال 90 يوماً (حتى تشرين الثاني 2026)", num2:"حساب فريد على إنستغرام وصلنا إليه، آب – تشرين الثاني 2026", num3:"منشورات أسبوعياً، كل أسبوع، على قنواتنا",

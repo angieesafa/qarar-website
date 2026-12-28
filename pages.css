@@ -39,3 +39,5 @@ table{width:100%;border-collapse:collapse;margin:6px 0 16px}th,td{text-align:sta
 footer{background:var(--ink);color:#d9d3d4;padding:56px 0;font-size:14.5px}footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}footer b{color:#fff;font:800 20px var(--head)}footer p{margin-top:10px}footer ul{list-style:none;display:grid;gap:9px;align-content:start}footer a:hover{color:#fff;text-decoration:underline}
 @media(max-width:900px){.grid,.steps{grid-template-columns:1fr 1fr}nav{display:none}}
 @media(max-width:640px){section{padding:54px 0}.grid,.work,.steps,.rel,.prices,footer .wrap{grid-template-columns:1fr}.steps{gap:22px}.nav .btn{display:none}.hero{padding:40px 0 60px}td:last-child{white-space:normal;min-width:84px}}
+.nums{padding:48px 0 0}.nums ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.nums li{color:var(--ink2);font-size:15px}.nums b{display:block;font:900 clamp(40px,6vw,64px)/1 'League Spartan',sans-serif;color:var(--wine);margin-bottom:6px}[dir=rtl] .nums b{text-align:right}
+@media(max-width:640px){.nums ul{grid-template-columns:1fr 1fr}}

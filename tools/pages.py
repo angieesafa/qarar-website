@@ -166,3 +166,24 @@ ARTICLE = {'slug':'blog/social-media-management-cost-lebanon','date':'2026-12-28
 <ol><li>كم ريلز ومنشوراً وستوري سأحصل عليها شهرياً؟</li><li>كم يوم تصوير مشمول؟</li><li>هل أوافق على المحتوى قبل نشره؟</li><li>هل إدارة الإعلانات مشمولة، وما الميزانية التي تقترحونها؟</li><li>هل تبقى الحسابات باسمي؟</li><li>ماذا سيُظهر التقرير الشهري؟</li><li>ما مدة العقد وكيف أوقفه؟</li></ol>
 <h2>أي خيار يناسبك؟</h2>
 <p>إذا كنت تستطيع التصوير بنفسك، ابدأ بالمونتاج فقط. إذا كنت تحتاج من يدير الصفحة كاملة، خذ خطة شهرية وأعطها نحو ثلاثة أشهر ليكون هناك وقت للاختبار والتعلّم. وإذا أردت زبائن بسرعة، أضف الإعلانات.</p>'''}}
+
+# Case studies. Numbers come from Meta Business Suite. Publish only with the client's OK.
+CASES = [{'slug':'work/dar-essa','rel':['restaurant-marketing-lebanon','social-media-management-lebanon','meta-tiktok-ads-lebanon'],
+ 'en':{'nav':'Dar Essa Lebanon','title':'Dar Essa Lebanon: 516K Instagram Views in 30 Days | Qarar','desc':'How a Lebanese food brand reached 516K Instagram views and 1.4K new followers in 30 days with Qarar. Real numbers from Meta Business Suite.',
+  'h1':'Dar Essa: 516K Instagram views in 30 days','lead':'Dar Essa Lebanon is a food brand that works with Qarar. This is what happened on its Instagram between 27 November and 26 December 2026.',
+  'nums':[('516K','views'),('57.4K','accounts reached'),('1.4K','new followers'),('18.2K','interactions')],
+  'body':'''<h2>Compared with the 30 days before</h2>
+<table><tr><th>Instagram</th><th>Change</th></tr><tr><td>Views</td><td>about 18 times as many</td></tr><tr><td>New followers</td><td>about 13 times as many</td></tr><tr><td>Accounts reached</td><td>almost 3 times as many</td></tr></table>
+<h2>New people, not the same followers</h2><p>92% of the views came from people who did not follow the page yet. For a food brand, that matters most: every new viewer is a possible new customer.</p>
+<h2>One big day, then steady growth</h2><p>8 December alone brought 182,626 views and 608 new followers. The page kept growing afterwards, with new followers every day until the end of the period.</p>
+<h2>From views to messages</h2><p>People started 37 conversations with the page, and its response rate was 97%.</p>
+<p class="by">Source: Meta Business Suite, Instagram, 27 November to 26 December 2026. The numbers include paid ads that ran during this period.</p>'''},
+ 'ar':{'nav':'دار عيسى لبنان','title':'دار عيسى: 516 ألف مشاهدة على إنستغرام في 30 يوماً | قرار','desc':'كيف وصلت علامة طعام لبنانية إلى 516 ألف مشاهدة و1.4 ألف متابع جديد على إنستغرام خلال 30 يوماً مع قرار. أرقام حقيقية من Meta Business Suite.',
+  'h1':'دار عيسى: 516 ألف مشاهدة في 30 يوماً','lead':'دار عيسى لبنان علامة طعام تعمل مع قرار. هذا ما حدث على صفحتها على إنستغرام بين 27 تشرين الثاني و26 كانون الأول 2026.',
+  'nums':[('516K','مشاهدة'),('57.4K','حساب وصلنا إليه'),('1.4K','متابع جديد'),('18.2K','تفاعل')],
+  'body':'''<h2>مقارنة بالـ30 يوماً السابقة</h2>
+<table><tr><th>إنستغرام</th><th>التغيّر</th></tr><tr><td>المشاهدات</td><td>نحو 18 ضعفاً</td></tr><tr><td>المتابعون الجدد</td><td>نحو 13 ضعفاً</td></tr><tr><td>الحسابات التي وصلنا إليها</td><td>نحو 3 أضعاف</td></tr></table>
+<h2>أشخاص جدد، لا المتابعون أنفسهم</h2><p>92% من المشاهدات جاءت من أشخاص لا يتابعون الصفحة بعد. وهذا هو الأهم لعلامة طعام: كل مشاهد جديد قد يصبح زبوناً جديداً.</p>
+<h2>يوم كبير ثم نمو مستمر</h2><p>يوم 8 كانون الأول وحده جلب 182,626 مشاهدة و608 متابعين جدد. واستمر نمو الصفحة بعده، مع متابعين جدد كل يوم حتى نهاية الفترة.</p>
+<h2>من المشاهدات إلى الرسائل</h2><p>بدأ الناس 37 محادثة مع الصفحة، وبلغ معدل الرد 97%.</p>
+<p class="by">المصدر: Meta Business Suite، إنستغرام، 27 تشرين الثاني حتى 26 كانون الأول 2026. تشمل الأرقام إعلانات مدفوعة خلال هذه الفترة.</p>'''}}]

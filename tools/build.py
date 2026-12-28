@@ -39,9 +39,9 @@ write('ar/index.html', a)
 if missing: print('No Arabic text for:', sorted(missing))
 
 # ---------- service pages + article ----------
-U = {'en': dict(home='Home', book='Book a free strategy call', wa='WhatsApp us', inc='What you get', how='How it works', work='Recent work', faq='Questions', rel='Related services', services='Services', work2='Work', packages='Packages', ready='Ready to take your Qarar?', readyp='A free 30-minute call about your business, your customers and your goals.', other='عربي', guide='Pricing guide', by='By the Qarar team', about='A Lebanese marketing & social media agency. Beirut, Lebanon.', review='Review us on Google', vid='videos', vid1='video', menu='Main',
+U = {'en': dict(home='Home', book='Book a free strategy call', wa='WhatsApp us', inc='What you get', how='How it works', work='Recent work', faq='Questions', rel='Related services', services='Services', work2='Work', packages='Packages', ready='Ready to take your Qarar?', readyp='A free 30-minute call about your business, your customers and your goals.', other='عربي', guide='Pricing guide', by='By the Qarar team', about='A Lebanese marketing & social media agency. Khaldeh highway, Khalde, Lebanon.', review='Review us on Google', vid='videos', vid1='video', menu='Main',
    steps=[('Strategy call','A free 30-minute call about your business and goals.'),('Plan','A clear plan with content, budget and timeline.'),('Create & launch','We shoot, design, write and launch.'),('Report & grow','A report in plain language, then more of what works.')]),
- 'ar': dict(home='الرئيسية', book='احجز استشارة مجانية', wa='راسلنا واتساب', inc='ماذا تحصل عليه', how='كيف نعمل', work='من أعمالنا', faq='أسئلة', rel='خدمات ذات صلة', services='خدماتنا', work2='أعمالنا', packages='الباقات', ready='جاهز تاخد القرار؟', readyp='مكالمة مجانية لمدة 30 دقيقة عن عملك وزبائنك وأهدافك.', other='English', guide='دليل الأسعار', by='فريق قرار', about='وكالة تسويق وسوشيال ميديا لبنانية. بيروت، لبنان.', review='قيّمنا على Google', vid='فيديو', vid1='فيديو', menu='القائمة',
+ 'ar': dict(home='الرئيسية', book='احجز استشارة مجانية', wa='راسلنا واتساب', inc='ماذا تحصل عليه', how='كيف نعمل', work='من أعمالنا', faq='أسئلة', rel='خدمات ذات صلة', services='خدماتنا', work2='أعمالنا', packages='الباقات', ready='جاهز تاخد القرار؟', readyp='مكالمة مجانية لمدة 30 دقيقة عن عملك وزبائنك وأهدافك.', other='English', guide='دليل الأسعار', by='فريق قرار', about='وكالة تسويق وسوشيال ميديا لبنانية. أوتوستراد خلدة، خلدة، لبنان.', review='قيّمنا على Google', vid='فيديو', vid1='فيديو', menu='القائمة',
    steps=[('استشارة','اتصال مجاني لمدة 30 دقيقة عن عملك وأهدافك.'),('خطة','خطة واضحة فيها المحتوى والميزانية والجدول.'),('إنتاج وإطلاق','نصوّر ونصمّم ونكتب ونطلق.'),('تقرير ونمو','تقرير بلغة بسيطة، ثم نضاعف ما ينجح.')])}
 PRICES = [(1,15),(2,28),(4,54),(6,78),(8,100),(10,120),(12,138),(14,154),(15,160),(30,300)]
 
@@ -100,7 +100,7 @@ def page(slug, lang, c, main, ld):
 </html>
 ''')
 
-ORG = {"@type":"ProfessionalService","@id":B+"/#business","name":"Qarar Marketing Agency","url":B+"/","telephone":"+96171774100","image":B+"/og-cover.jpg","address":{"@type":"PostalAddress","addressLocality":"Beirut","addressCountry":"LB"}}
+ORG = {"@type":"ProfessionalService","@id":B+"/#business","name":"Qarar Marketing Agency","url":B+"/","telephone":"+96171774100","image":B+"/og-cover.jpg","address":{"@type":"PostalAddress","streetAddress":"Khaldeh highway","addressLocality":"Khalde","addressCountry":"LB"}}
 def related(rel, lang):
     p = '/' if lang == 'en' else '/ar/'
     return f'<section><div class="wrap"><h2>{U[lang]["rel"]}</h2><div class="rel">' + ''.join(f'<a href="{p}{s}/"><b>{e(NAV[s][lang]["nav"])}</b><span>{e(NAV[s][lang]["desc"])}</span></a>' for s in rel) + '</div></div></section>'
@@ -116,7 +116,7 @@ for pg in PAGES:
         m += f'<section class="soft"><div class="wrap narrow"><h2>{e(c["ph"])}</h2>{body}<a class="btn wine" href="{href}"{ext}>{e(lt)}</a></div></section>\n'
         m += f'<section><div class="wrap narrow"><h2>{u["faq"]}</h2>' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(x)}</p></details>' for q, x in c['faq']) + '</div></section>\n'
         if pg['slug'] == 'restaurant-marketing-lebanon':
-            m += ''.join(f'<section class="soft"><div class="wrap narrow"><h2>{e(k[lang]["h1"])}</h2><p>{e(k[lang]["lead"])}</p><a class="btn wine" href="{p}{k["slug"]}/">{"Read the case study" if lang == "en" else "اقرأ دراسة الحالة"}</a></div></section>\n' for k in CASES)
+            m += ''.join(f'<section class="soft"><div class="wrap narrow"><h2>{e(k[lang]["h1"])}</h2><p>{e(k[lang]["lead"])}</p><a class="btn wine" href="{p}{k["slug"]}/">{"Read the case study" if lang == "en" else "اقرأ دراسة الحالة"}</a></div></section>\n' for k in CASES if 'restaurant-marketing-lebanon' in k['rel'])
         m += related(pg['rel'], lang)
         page(pg['slug'], lang, c, m, {"@type":"Service","name":c['h1'],"description":c['desc'],"serviceType":pg['en']['nav'],"areaServed":{"@type":"Country","name":"Lebanon"},"provider":ORG})
 for lang in ('en', 'ar'):

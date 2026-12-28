@@ -186,4 +186,36 @@ CASES = [{'slug':'work/dar-essa','rel':['restaurant-marketing-lebanon','social-m
 <h2>أشخاص جدد، لا المتابعون أنفسهم</h2><p>92% من المشاهدات جاءت من أشخاص لا يتابعون الصفحة بعد. وهذا هو الأهم لعلامة طعام: كل مشاهد جديد قد يصبح زبوناً جديداً.</p>
 <h2>يوم كبير ثم نمو مستمر</h2><p>يوم 8 كانون الأول وحده جلب 182,626 مشاهدة و608 متابعين جدد. واستمر نمو الصفحة بعده، مع متابعين جدد كل يوم حتى نهاية الفترة.</p>
 <h2>من المشاهدات إلى الرسائل</h2><p>بدأ الناس 37 محادثة مع الصفحة، وبلغ معدل الرد 97%.</p>
-<p class="by">المصدر: Meta Business Suite، إنستغرام، 27 تشرين الثاني حتى 26 كانون الأول 2026. تشمل الأرقام إعلانات مدفوعة خلال هذه الفترة.</p>'''}}]
+<p class="by">المصدر: Meta Business Suite، إنستغرام، 27 تشرين الثاني حتى 26 كانون الأول 2026. تشمل الأرقام إعلانات مدفوعة خلال هذه الفترة.</p>'''}},
+ {'slug':'work/harkous-shops','rel':['meta-tiktok-ads-lebanon','video-production-beirut','social-media-management-lebanon'],
+ 'en':{'nav':'Harkous Shops','title':'Harkous Shops: 1.1M Views in 30 Days | Qarar','desc':'Harkous Shops, a supermarket in Lebanon, got 1.1 million views and reached 169K Instagram accounts in 30 days with Qarar. Numbers from Meta Business Suite.',
+  'h1':'Harkous Shops: 1.1 million views in 30 days','lead':'Harkous Shops is a supermarket that works with Qarar on offer reels in Lebanese Arabic. These are its results between 27 November and 26 December 2026.',
+  'nums':[('1.1M','views'),('169K','Instagram accounts reached'),('596','new followers'),('6.1K','interactions')],
+  'body':'''<h2>Offers people stop to watch</h2><p>Weekly offer reels, with bold Arabic captions and products shown right on the shelf. The content was watched 597,429 times on Instagram and 502,066 times on Facebook.</p>
+<h2>Seen outside the page</h2><p>More than half of the views came from people who did not follow the page. The best day was 22 December, just before Christmas, with 84,003 views.</p>
+<h2>An ad that started 279 conversations</h2><p>One video ad ran for five days and started 279 conversations with customers. That is what we look for in an ad: people who write to the shop, not just people who scroll past.</p>
+<p class="by">Source: Meta Business Suite, Instagram overview, 27 November to 26 December 2026. The numbers include paid ads that ran during this period.</p>'''},
+ 'ar':{'nav':'Harkous Shops','title':'Harkous Shops: 1.1 مليون مشاهدة في 30 يوماً | قرار','desc':'سوبرماركت Harkous Shops في لبنان حقق 1.1 مليون مشاهدة ووصل إلى 169 ألف حساب على إنستغرام خلال 30 يوماً مع قرار. أرقام من Meta Business Suite.',
+  'h1':'Harkous Shops: 1.1 مليون مشاهدة في 30 يوماً','lead':'Harkous Shops سوبرماركت يعمل مع قرار على ريلز عروض باللهجة اللبنانية. هذه نتائجه بين 27 تشرين الثاني و26 كانون الأول 2026.',
+  'nums':[('1.1M','مشاهدة'),('169K','حساب وصلنا إليه على إنستغرام'),('596','متابع جديد'),('6.1K','تفاعل')],
+  'body':'''<h2>عروض توقف التمرير</h2><p>ريلز عروض أسبوعية بكابشن عربي واضح ومنتجات مصوّرة على الرف. شوهد المحتوى 597,429 مرة على إنستغرام و502,066 مرة على فيسبوك.</p>
+<h2>وصول إلى خارج الصفحة</h2><p>أكثر من نصف المشاهدات جاءت من أشخاص لا يتابعون الصفحة. وأفضل يوم كان 22 كانون الأول، قبل الميلاد مباشرة، مع 84,003 مشاهدات.</p>
+<h2>إعلان بدأ 279 محادثة</h2><p>إعلان فيديو واحد استمر خمسة أيام وبدأ 279 محادثة مع الزبائن. هذا ما نبحث عنه في الإعلان: أشخاص يراسلون المتجر، لا أشخاص يمرّون فقط.</p>
+<p class="by">المصدر: Meta Business Suite، نظرة عامة على إنستغرام، 27 تشرين الثاني حتى 26 كانون الأول 2026. تشمل الأرقام إعلانات مدفوعة خلال هذه الفترة.</p>'''}},
+ {'slug':'work/khalifeh-restaurant','rel':['restaurant-marketing-lebanon','video-production-beirut','social-media-management-lebanon'],
+ 'en':{'nav':'Khalifeh Restaurant','title':'Khalifeh Restaurant: Views Up 63% on Facebook | Qarar','desc':'Khalifeh Restaurant grew its Facebook views by 63% and its Instagram views by 34% in 30 days with Qarar. Numbers from Meta Business Suite.',
+  'h1':'Khalifeh Restaurant: more views, more followers','lead':'Khalifeh is a bakery, butchery and grill restaurant that works with Qarar on food reels and stories. This is how it grew between 27 November and 26 December 2026.',
+  'nums':[('94.6K','Facebook views'),('+63%','compared with the month before'),('52.8K','Instagram views'),('+34%','compared with the month before')],
+  'body':'''<h2>Growth on both platforms</h2>
+<table><tr><th>30 days</th><th>Result</th></tr><tr><td>Facebook viewers</td><td>50,400 (+77%)</td></tr><tr><td>New Facebook followers</td><td>159 (+87%)</td></tr><tr><td>Instagram accounts reached</td><td>20.2K (+38%)</td></tr><tr><td>New Instagram followers</td><td>136 (+42%)</td></tr></table>
+<h2>New people discovering the food</h2><p>90% of Facebook views and 84% of Instagram views came from people who did not follow the restaurant yet.</p>
+<h2>What we make</h2><p>Food reels and stories with close-up plating shots, cut to music.</p>
+<p class="by">Source: Meta Business Suite, 27 November to 26 December 2026, compared with the previous 30 days. The numbers include paid ads that ran during this period.</p>'''},
+ 'ar':{'nav':'مطعم خليفة','title':'مطعم خليفة: زيادة 63% في مشاهدات فيسبوك | قرار','desc':'زاد مطعم خليفة مشاهداته 63% على فيسبوك و34% على إنستغرام خلال 30 يوماً مع قرار. أرقام من Meta Business Suite.',
+  'h1':'مطعم خليفة: مشاهدات أكثر ومتابعون أكثر','lead':'خليفة فرن وملحمة ومشاوي يعمل مع قرار على ريلز وستوريز الطعام. هكذا نما بين 27 تشرين الثاني و26 كانون الأول 2026.',
+  'nums':[('94.6K','مشاهدة على فيسبوك'),('+63%','مقارنة بالشهر السابق'),('52.8K','مشاهدة على إنستغرام'),('+34%','مقارنة بالشهر السابق')],
+  'body':'''<h2>نمو على المنصتين</h2>
+<table><tr><th>30 يوماً</th><th>النتيجة</th></tr><tr><td>مشاهدون على فيسبوك</td><td>50,400 (+77%)</td></tr><tr><td>متابعون جدد على فيسبوك</td><td>159 (+87%)</td></tr><tr><td>حسابات وصلنا إليها على إنستغرام</td><td>20.2 ألف (+38%)</td></tr><tr><td>متابعون جدد على إنستغرام</td><td>136 (+42%)</td></tr></table>
+<h2>أشخاص جدد يكتشفون الطعام</h2><p>90% من مشاهدات فيسبوك و84% من مشاهدات إنستغرام جاءت من أشخاص لا يتابعون المطعم بعد.</p>
+<h2>ماذا نصنع</h2><p>ريلز وستوريز طعام بلقطات قريبة للأطباق على الموسيقى.</p>
+<p class="by">المصدر: Meta Business Suite، 27 تشرين الثاني حتى 26 كانون الأول 2026، مقارنة بالـ30 يوماً السابقة. تشمل الأرقام إعلانات مدفوعة خلال هذه الفترة.</p>'''}}]
